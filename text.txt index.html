@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مفاجأة خاصة إلى هاجر 🎁❤️</title>
+
+    <style>
+
+        /* إعدادات الخلفية العامة */
+
+        body, html {
+
+            margin: 0;
+
+            padding: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            overflow: hidden;
+
+            background-color: #000;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            user-select: none;
+
+            -webkit-user-select: none;
+
+        }
+
+
+        #app-container {
+
+            position: relative;
+
+            width: 100%;
+
+            height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+        /* حاوية الرسم (Canvas) الخاصة بالكود الأول */
+
+        canvas {
+
+            display: block;
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            z-index: 1;
+
+        }
+
+
+        /* زر البدء الأولي للكود الأول */
+
+        #startBtn {
+
+            position: absolute;
+
+            z-index: 100;
+
+            padding: 15px 40px;
+
+            font-size: 1.5rem;
+
+            background-color: #ff4d6d;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.5);
+
+            transition: 0.3s;
+
+        }
+
+        #startBtn:hover {
+
+            transform: scale(1.1);
+
+            background-color: #ff758f;
+
+        }
+
+
+        /* حاوية النصوص المتوهجة (الكود الأول) */
+
+        .message-container {
+
+            position: absolute;
+
+            top: 50%;
+
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            z-index: 10;
+
+            text-align: center;
+
+            pointer-events: none;
+
+        }
+
+
+        /* تصميم النص المتوهج باللون الوردي */
+
+        .glowing-text {
+
+            font-size: 5rem;
+
+            font-weight: bold;
+
+            color: #ff4d6d;
+
+            text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d, 0 0 40px #ff758f, 0 0 80px #ff758f;
+
+            opacity: 0;
+
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+
+            transform: scale(0.5);
+
+        }
+
+
+        .glowing-text.show {
+
+            opacity: 1;
+
+            transform: scale(1);
+
+        }
+
+
+        /* زر القلب التفاعلي الانتقالي (الذي يربط الكود الأول بالثاني) */
+
+        .heart-trigger {
+
+            position: absolute;
+
+            z-index: 100;
+
+            width: 100px;
+
+            height: 100px;
+
+            background-color: #ff4d6d;
+
+            border-radius: 50%;
+
+            display: none; /* مخفي في البداية حتى ينتهي السيناريو الأول */
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 3rem;
+
+            color: white;
+
+            cursor: pointer;
+
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.5);
+
+            animation: pulse 1.5s infinite;
+
+            border: none;
+
+            outline: none;
+
+            transition: transform 1s, opacity 1s, bottom 1s, width 1s, height 1s, font-size 1s;
+
+        }
+
+
+        @keyframes pulse {
+
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 77, 109, 0.6); }
+
+            50% { transform: scale(1.15); box-shadow: 0 0 40px rgba(255, 77, 109, 0.9); }
+
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 77, 109, 0.6); }
+
+        }
+
+
+        /* عناصر الكود الثاني الطائرة */
+
+        .floating-element {
+
+            position: absolute;
+
+            bottom: -150px;
+
+            pointer-events: none;
+
+            animation: floatUp linear forwards;
+
+            white-space: nowrap;
+
+            z-index: 5;
+
+        }
+
+
+        .floating-text {
+
+            color: rgba(255, 255, 255, 0.85);
+
+            font-size: 1.2rem;
+
+            font-weight: 500;
+
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+
+        }
+
+
+        .heart-card {
+
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 77, 109, 0.3);
+
+            border-radius: 15px;
+
+            padding: 15px 25px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            box-shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.15);
+
+            backdrop-filter: blur(4px);
+
+            -webkit-backdrop-filter: blur(4px);
+
+        }
+
+
+        .heart-emoji {
+
+            font-size: 2.8rem;
+
+            filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.6));
+
+            animation: floatSlightly 3s ease-in-out infinite alternate;
+
+        }
+
+
+        @keyframes floatUp {
+
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+
+            10% { opacity: 1; }
+
+            90% { opacity: 1; }
+
+            100% { transform: translateY(-120vh) translateX(var(--drift)) rotate(var(--rotation)); opacity: 0; }
+
+        }
+
+
+        @keyframes floatSlightly {
+
+            0% { transform: translateY(0px) rotate(-5deg); }
+
+            100% { transform: translateY(-10px) rotate(5deg); }
+
+        }
+
+
+        /* تأثير لمس الشاشة (شرارات القلوب) */
+
+        .sparkle-heart {
+
+            position: absolute;
+
+            pointer-events: none;
+
+            font-size: 1.5rem;
+
+            animation: explode 1s ease-out forwards;
+
+            z-index: 50;
+
+        }
+
+
+        @keyframes explode {
+
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+            100% { transform: translate(calc(-50% + var(--mx)), calc(-50% + var(--my))) scale(0); opacity: 0; }
+
+        }
+
+
+        #central-glowing-title {
+
+            position: absolute;
+
+            top: 25%;
+
+            text-align: center;
+
+            color: #fff;
+
+            font-size: 2.2rem;
+
+            font-weight: bold;
+
+            text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff758f;
+
+            opacity: 0;
+
+            transform: scale(0.8);
+
+            transition: opacity 2s, transform 2s;
+
+            z-index: 20;
+
+            pointer-events: none;
+
+        }
+
+
+        #central-glowing-title.show {
+
+            opacity: 1;
+
+            transform: scale(1);
+
+        }
+
+
+        /* ✉️ تصميم ظرف الرسالة المضيء */
+
+        #envelope-wrapper {
+
+            position: absolute;
+
+            top: 55%;
+
+            transform: scale(0);
+
+            opacity: 0;
+
+            z-index: 150;
+
+            cursor: pointer;
+
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 1s;
+
+        }
+
+
+        #envelope-wrapper.visible {
+
+            transform: scale(1);
+
+            opacity: 1;
+
+        }
+
+
+        .envelope-icon {
+
+            font-size: 4rem;
+
+            filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.8));
+
+            animation: bounceEnvelope 2s infinite ease-in-out;
+
+        }
+
+
+        @keyframes bounceEnvelope {
+
+            0%, 100% { transform: translateY(0) scale(1); }
+
+            50% { transform: translateY(-15px) scale(1.05); }
+
+        }
+
+
+        /* 📜 صندوق رسالة عيد الميلاد المنبثق */
+
+        #letter-modal {
+
+            position: absolute;
+
+            width: 85%;
+
+            max-width: 450px;
+
+            background: rgba(15, 7, 25, 0.95);
+
+            border: 2px solid #ff4d6d;
+
+            border-radius: 20px;
+
+            padding: 30px 25px;
+
+            box-shadow: 0 0 40px rgba(255, 77, 109, 0.4);
+
+            backdrop-filter: blur(10px);
+
+            z-index: 200;
+
+            transform: scale(0);
+
+            opacity: 0;
+
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+            text-align: center;
+
+            direction: rtl;
+
+        }
+
+
+        #letter-modal.open {
+
+            transform: scale(1);
+
+            opacity: 1;
+
+        }
+
+
+        .letter-title {
+
+            color: #ff4d6d;
+
+            font-size: 1.8rem;
+
+            margin-bottom: 15px;
+
+            font-weight: bold;
+
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.3);
+
+        }
+
+
+        .letter-body {
+
+            color: #f1f1f1;
+
+            font-size: 1.1rem;
+
+            line-height: 1.8;
+
+            margin-bottom: 25px;
+
+            text-align: justify;
+
+        }
+
+
+        .close-letter-btn {
+
+            background-color: #ff4d6d;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 30px;
+
+            font-size: 1rem;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+
+            transition: 0.3s;
+
+        }
+
+
+        .close-letter-btn:hover {
+
+            background-color: #ff758f;
+
+            transform: translateY(-2px);
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <div id="app-container">
+
+        <!-- زر البدء الأولي للسيناريو الأول -->
+
+        <button id="startBtn" onclick="startEffect()">اضغط لرؤية المفاجأة ✨</button>
+
+
+        <!-- كافناس مصفوفة الحب المتساقطة -->
+
+        <canvas id="matrixCanvas"></canvas>
+
+
+        <!-- حاوية الكلمات المتوهجة للعد التنازلي والتهنئة -->
+
+        <div class="message-container">
+
+            <div id="textDisplay" class="glowing-text"></div>
+
+        </div>
+
+
+        <!-- 💖 زر القلب التفاعلي (يظهر في نهاية سيناريو الكود 1 ليفتح الكود 2) -->
+
+        <button class="heart-trigger" id="heartBtn" onclick="activateMagic()">💗</button>
+
+
+        <!-- 💌 ظرف الرسالة التفاعلي -->
+
+        <div id="envelope-wrapper" onclick="openLetter()">
+
+            <div class="envelope-icon">💌</div>
+
+        </div>
+
+
+        <!-- 📜 نافذة الرسالة الجميلة -->
+
+        <div id="letter-modal">
+
+            <div class="letter-title">إلى الجميلة هاجر.. ✨❤️</div>
+
+            <div class="letter-body">
+
+                في مثل هذا اليوم المشرق والمميز <b>2011/28/7</b>، وُلدتِ لتملئي قلوب من حولكِ بالبهجة والجمال واللطف. 
+
+                <br><br>
+
+                كل عام وضحتكِ العذبة تضيء دنياكي، وكل عام وأنتِ بخير وفي أتمّ السعادة والرضا. أتمنى لكِ في عامكِ الجديد أن تتحقق كل أمنياتكِ الصغيرة والكبيرة، وأن تعيشي أياماً حلوة تشبه نقاء وطهر قلبكِ.
+
+                <br><br>
+
+                <b>عيد ميلاد سعيد يا "هاجر". من لزهر! 🌸🎈</b>
+
+            </div>
+
+            <button class="close-letter-btn" onclick="closeLetter()">شكراً لكِ 💖</button>
+
+        </div>
+
+
+        <!-- عبارة التهنئة الثابتة الخاصة بالكود الثاني -->
+
+        <div id="central-glowing-title">
+
+            Happy Birthday <br>
+
+            <span style="color: #ff4d6d; font-size: 3rem;">هاجر 👑</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- موسيقى الخلفية (Binks' Sake Violin Version) -->
+
+    <audio id="bgMusic" src="https://archive.org/download/binks-no-sake-violin-ver./Binks%20no%20Sake%20%28Violin%20Ver.%29.mp3" loop></audio>
+
+
+    <script>
+
+        const canvas = document.getElementById('matrixCanvas');
+
+        const ctx = canvas.getContext('2d');
+
+        const container = document.getElementById('app-container');
+
+        const music = document.getElementById('bgMusic');
+
+        const heartBtn = document.getElementById('heartBtn');
+
+        const envelope = document.getElementById('envelope-wrapper');
+
+        const letterModal = document.getElementById('letter-modal');
+
+        const textDisplay = document.getElementById('textDisplay');
+
+
+        let isActivated = false;
+
+        let matrixInterval;
+
+
+        // إعدادات الكانفاس (مصفوفة الحب المتساقطة)
+
+        function resizeCanvas() {
+
+            canvas.width = window.innerWidth;
+
+            canvas.height = window.innerHeight;
+
+        }
+
+        resizeCanvas();
+
+        window.addEventListener('resize', resizeCanvas);
+
+
+        const matrixChars = "LOVE".split("");
+
+        const fontSize = 16;
+
+        let columns = canvas.width / fontSize;
+
+        let drops = [];
+
+
+        window.addEventListener('resize', () => {
+
+            columns = canvas.width / fontSize;
+
+            initDrops();
+
+        });
+
+
+        function initDrops() {
+
+            drops = [];
+
+            for (let x = 0; x < columns; x++) {
+
+                drops[x] = Math.random() * -100;
+
+            }
+
+        }
+
+        initDrops();
+
+
+        function drawMatrix() {
+
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+
+            ctx.fillStyle = '#ff4d6d';
+
+            ctx.font = fontSize + 'px monospace';
+
+
+            for (let i = 0; i < drops.length; i++) {
+
+                const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+
+                const x = i * fontSize;
+
+                const y = drops[i] * fontSize;
+
+
+                ctx.fillText(text, x, y);
+
+
+                if (y > canvas.height && Math.random() > 0.975) {
+
+                    drops[i] = 0;
+
+                }
+
+                drops[i]++;
+
+            }
+
+        }
+
+
+        // دالة بدء الكود الأول
+
+        function startEffect() {
+
+            document.getElementById('startBtn').style.display = 'none';
+
+
+            // تشغيل الموسيقى الخلفية فوراً عند أول تفاعل
+
+            music.play().catch(err => console.log("المتصفح يمنع التشغيل التلقائي حتى يتفاعل المستخدم."));
+
+
+            // تشغيل الكانفاس
+
+            matrixInterval = setInterval(drawMatrix, 33);
+
+
+            // بدء السيناريو الأول
+
+            runScenario();
+
+        }
+
+
+        // سيناريو الكلمات المتتابعة (الكود الأول)
+
+        const scenario = [
+
+            { text: "3", duration: 1500 },
+
+            { text: "2", duration: 1500 },
+
+            { text: "1", duration: 1500 },
+
+            { text: "Happy", duration: 2000 },
+
+            { text: "birthday", duration: 2000 },
+
+            { text: "Hagar", duration: 2000 },
+
+            { text: "💗", duration: 2500 } // الكلمة الأخيرة هي القلب
+
+        ];
+
+
+        function showText(index) {
+
+            if (index >= scenario.length) {
+
+                // عند انتهاء النصوص، نقوم بتحويل النص الأخير (القلب) إلى الزر التفاعلي بشكل متناسق
+
+                textDisplay.classList.remove('show');
+
+                setTimeout(() => {
+
+                    textDisplay.style.display = 'none';
+
+                    revealInteractiveHeart(); // إظهار القلب التفاعلي في نفس مكان المنتصف
+
+                }, 800);
+
+                return;
+
+            }
+
+
+            const current = scenario[index];
+
+            textDisplay.innerHTML = current.text;
+
+            textDisplay.classList.add('show');
+
+
+            setTimeout(() => {
+
+                textDisplay.classList.remove('show');
+
+                setTimeout(() => {
+
+                    showText(index + 1);
+
+                }, 800);
+
+            }, current.duration);
+
+        }
+
+
+        function runScenario() {
+
+            showText(0);
+
+        }
+
+
+        // إظهار القلب التفاعلي في المنتصف كبديل للقلب الأخير
+
+        function revealInteractiveHeart() {
+
+            heartBtn.style.display = 'flex';
+
+            heartBtn.style.top = '50%';
+
+            heartBtn.style.left = '50%';
+
+            heartBtn.style.transform = 'translate(-50%, -50%)';
+
+        }
+
+
+        // دالة بدء الكود الثاني والمفاجأة المضيئة (تُنَفَّذ عند الضغط على القلب)
+
+        function activateMagic() {
+
+            if (isActivated) return;
+
+            isActivated = true;
+
+
+            // محاولة تشغيل الصوت مجدداً للتأكيد
+
+            music.play().catch(err => console.log(err));
+
+
+            // تحريك زر القلب التفاعلي للأسفل وتصغيره بسلاسة كما كان في الكود الثاني
+
+            heartBtn.style.transform = 'translate(-50%, 0) scale(0.7)';
+
+            heartBtn.style.top = 'auto';
+
+            heartBtn.style.bottom = '50px';
+
+            heartBtn.style.animation = 'none';
+
+            heartBtn.innerHTML = '💖';
+
+
+            // إظهار التهنئة الثابتة المتوهجة بعد ثانيتين
+
+            setTimeout(() => {
+
+                document.getElementById('central-glowing-title').classList.add('show');
+
+            }, 2000);
+
+
+            // إظهار ظرف الرسالة المضيء بعد 5 ثوانٍ
+
+            setTimeout(() => {
+
+                envelope.classList.add('visible');
+
+            }, 5000);
+
+
+            // تشغيل تدفق القلوب الطائرة والعبارات
+
+            setInterval(spawnHeartCard, 800);
+
+            setInterval(spawnFloatingText, 600);
+
+        }
+
+
+        // دوال الكود الثاني (القلوب والعبارات المتساقطة)
+
+        const hearts = ["💗", "💝", "💘", "💖", "💓", "♥️", "💕"];
+
+        const phrases = [
+
+            "Happy birthday",
+
+            "Joyeux anniversaire",
+
+            "هاجر",
+
+            "Hagar",
+
+            "2011/28/7",
+
+            "كل عام وأنت بخير",
+
+            "عيد ميلاد سعيد ✨"
+
+        ];
+
+
+        function spawnHeartCard() {
+
+            const card = document.createElement('div');
+
+            card.className = 'floating-element heart-card';
+
+            const randomHeart = hearts[Math.floor(Math.random() * hearts.length)];
+
+            card.innerHTML = `<span class="heart-emoji">${randomHeart}</span>`;
+
+            setupFloatingStyles(card);
+
+            container.appendChild(card);
+
+            setTimeout(() => { card.remove(); }, 8000);
+
+        }
+
+
+        function spawnFloatingText() {
+
+            const textEl = document.createElement('div');
+
+            textEl.className = 'floating-element floating-text';
+
+            textEl.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+
+            setupFloatingStyles(textEl);
+
+            container.appendChild(textEl);
+
+            setTimeout(() => { textEl.remove(); }, 8000);
+
+        }
+
+
+        function setupFloatingStyles(element) {
+
+            const startX = Math.random() * 90;
+
+            const driftX = (Math.random() * 200 - 100) + 'px';
+
+            const duration = Math.random() * 4 + 4;
+
+            const rotation = (Math.random() * 60 - 30) + 'deg';
+
+            const sizeScale = Math.random() * 0.4 + 0.8;
+
+
+            element.style.left = `${startX}%`;
+
+            element.style.setProperty('--drift', driftX);
+
+            element.style.setProperty('--rotation', rotation);
+
+            element.style.animationDuration = `${duration}s`;
+
+            element.style.transform = `scale(${sizeScale})`;
+
+        }
+
+
+        // فتح وإغلاق صندوق الرسالة
+
+        function openLetter() {
+
+            letterModal.classList.add('open');
+
+            envelope.style.display = 'none';
+
+        }
+
+
+        function closeLetter() {
+
+            letterModal.classList.remove('open');
+
+            setTimeout(() => {
+
+                envelope.style.display = 'block';
+
+                envelope.style.transform = 'scale(0.7)';
+
+            }, 500);
+
+        }
+
+
+        // تأثير النقرات على الشاشة (شرارات القلوب)
+
+        window.addEventListener('click', (e) => {
+
+            if (!isActivated) return;
+
+            if (e.target.closest('#letter-modal') || e.target.closest('#heartBtn') || e.target.closest('#envelope-wrapper') || e.target.closest('#startBtn')) return;
+
+
+            for (let i = 0; i < 8; i++) {
+
+                const sparkle = document.createElement('div');
+
+                sparkle.className = 'sparkle-heart';
+
+                sparkle.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+                sparkle.style.left = e.clientX + 'px';
+
+                sparkle.style.top = e.clientY + 'px';
+
+
+                const angle = Math.random() * Math.PI * 2;
+
+                const distance = Math.random() * 100 + 50;
+
+                const mx = Math.cos(angle) * distance + 'px';
+
+                const my = Math.sin(angle) * distance + 'px';
+
+
+                sparkle.style.setProperty('--mx', mx);
+
+                sparkle.style.setProperty('--my', my);
+
+
+                container.appendChild(sparkle);
+
+                setTimeout(() => { sparkle.remove(); }, 1000);
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
